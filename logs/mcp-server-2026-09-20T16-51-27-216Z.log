@@ -1,0 +1,50 @@
+[2026-09-20T16:51:27.395Z] [WARN] Could not read package.json from project root: Error: ENOENT: no such file or directory, open 'c:\Users\Mrityunjai\OneDrive\Desktop\AutoML\AutoML\package.json'
+[2026-09-20T16:51:27.396Z] [ERROR] Couldn't find project name in package json
+[2026-09-20T16:51:27.396Z] [WARN] Could not read package.json from project root: Error: ENOENT: no such file or directory, open 'c:\Users\Mrityunjai\OneDrive\Desktop\AutoML\AutoML\package.json'
+[2026-09-20T16:51:27.396Z] [INFO] Initializing MCP Server: unnamed-mcp-server@0.0.0
+[2026-09-20T16:51:27.396Z] [DEBUG] Initialized ToolLoader with directory: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools
+[2026-09-20T16:51:27.396Z] [DEBUG] Initialized PromptLoader with directory: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\prompts
+[2026-09-20T16:51:27.396Z] [DEBUG] Initialized ResourceLoader with directory: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\resources
+[2026-09-20T16:51:27.396Z] [DEBUG] Looking for tools in: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools
+[2026-09-20T16:51:27.396Z] [DEBUG] Looking for prompts in: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\prompts
+[2026-09-20T16:51:27.396Z] [DEBUG] Looking for resources in: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\resources
+[2026-09-20T16:51:27.397Z] [DEBUG] Attempting to load tools from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools
+[2026-09-20T16:51:27.399Z] [DEBUG] Found files in directory: ApiClientTool.js, DataProcessorTool.js, ExampleTool.js, FileHandlerTool.js, MyToolTool.js
+[2026-09-20T16:51:27.399Z] [DEBUG] Checking file ApiClientTool.js: included
+[2026-09-20T16:51:27.399Z] [DEBUG] Attempting to load tool from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools\ApiClientTool.js
+[2026-09-20T16:51:27.402Z] [DEBUG] Validated tool: api-client
+[2026-09-20T16:51:27.403Z] [DEBUG] Checking file DataProcessorTool.js: included
+[2026-09-20T16:51:27.403Z] [DEBUG] Attempting to load tool from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools\DataProcessorTool.js
+[2026-09-20T16:51:27.405Z] [DEBUG] Validated tool: data-processor
+[2026-09-20T16:51:27.405Z] [DEBUG] Checking file ExampleTool.js: included
+[2026-09-20T16:51:27.405Z] [DEBUG] Attempting to load tool from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools\ExampleTool.js
+[2026-09-20T16:51:27.407Z] [DEBUG] Validated tool: example_tool
+[2026-09-20T16:51:27.407Z] [DEBUG] Checking file FileHandlerTool.js: included
+[2026-09-20T16:51:27.407Z] [DEBUG] Attempting to load tool from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools\FileHandlerTool.js
+[2026-09-20T16:51:27.410Z] [DEBUG] Validated tool: file-handler
+[2026-09-20T16:51:27.410Z] [DEBUG] Checking file MyToolTool.js: included
+[2026-09-20T16:51:27.410Z] [DEBUG] Attempting to load tool from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\tools\MyToolTool.js
+[2026-09-20T16:51:27.412Z] [DEBUG] Validated tool: my-tool
+[2026-09-20T16:51:27.413Z] [DEBUG] Successfully loaded 5 tools: api-client, data-processor, example_tool, file-handler, my-tool
+[2026-09-20T16:51:27.413Z] [DEBUG] Attempting to load prompts from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\prompts
+[2026-09-20T16:51:27.413Z] [DEBUG] No prompts directory found
+[2026-09-20T16:51:27.414Z] [DEBUG] Attempting to load resources from: C:\Users\Mrityunjai\AppData\Local\npm-cache\_npx\bbcce2fe225dfb22\node_modules\my-mcp-server\dist\resources
+[2026-09-20T16:51:27.414Z] [DEBUG] No resources directory found
+[2026-09-20T16:51:27.415Z] [DEBUG] No prompts directory found
+[2026-09-20T16:51:27.415Z] [DEBUG] No resources directory found
+[2026-09-20T16:51:27.415Z] [DEBUG] Creating MCP Server instance
+[2026-09-20T16:51:27.415Z] [DEBUG] Server created with capabilities: {"tools":{"enabled":true}}
+[2026-09-20T16:51:27.415Z] [INFO] Starting transport...
+[2026-09-20T16:51:27.416Z] [DEBUG] Creating transport: stdio
+[2026-09-20T16:51:27.416Z] [INFO] Starting stdio transport
+[2026-09-20T16:51:27.416Z] [INFO] Transport connected successfully
+[2026-09-20T16:51:27.416Z] [INFO] Started unnamed-mcp-server@0.0.0
+[2026-09-20T16:51:27.416Z] [INFO] Transport: stdio
+[2026-09-20T16:51:27.416Z] [INFO] Tools (5): api-client, data-processor, example_tool, file-handler, my-tool
+[2026-09-20T16:51:27.416Z] [INFO] Server running and ready for connections
+[2026-09-20T16:51:27.420Z] [DEBUG] Transport sending message: {"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{"enabled":true}},"serverInfo":{"name":"unnamed-mcp-server","version":"0.0.0"}},"jsonrpc":"2.0","id":0}
+[2026-09-20T16:51:27.426Z] [DEBUG] Received ListTools request: {"method":"tools/list"}
+[2026-09-20T16:51:27.426Z] [DEBUG] Found 5 tools to return
+[2026-09-20T16:51:27.426Z] [DEBUG] Tool definitions: [{"name":"api-client","description":"ApiClient tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"data-processor","description":"DataProcessor tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"example_tool","description":"An example tool that processes messages","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"file-handler","description":"FileHandler tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"my-tool","description":"MyTool tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}}]
+[2026-09-20T16:51:27.426Z] [DEBUG] Sending ListTools response: {"tools":[{"name":"api-client","description":"ApiClient tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"data-processor","description":"DataProcessor tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"example_tool","description":"An example tool that processes messages","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"file-handler","description":"FileHandler tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"my-tool","description":"MyTool tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}}]}
+[2026-09-20T16:51:27.426Z] [DEBUG] Transport sending message: {"result":{"tools":[{"name":"api-client","description":"ApiClient tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"data-processor","description":"DataProcessor tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"example_tool","description":"An example tool that processes messages","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"file-handler","description":"FileHandler tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}},{"name":"my-tool","description":"MyTool tool description","inputSchema":{"type":"object","properties":{"message":{"type":"string","description":"Message to process"}}}}]},"jsonrpc":"2.0","id":1}
