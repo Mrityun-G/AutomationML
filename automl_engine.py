@@ -1,3 +1,4 @@
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -29,25 +30,16 @@ warnings.filterwarnings("ignore")
 
 def train_automl(df, target_column):
 
-    # --------------------------------------------------
-    # 1. CHECK TARGET COLUMN
-    # --------------------------------------------------
-
+    # 1. Check target column
     if target_column not in df.columns:
         raise ValueError(
             f"Target column '{target_column}' does not exist!"
         )
 
-    # --------------------------------------------------
-    # 2. REMOVE MISSING TARGET VALUES
-    # --------------------------------------------------
-
+    # 2. Remove rows with missing target values
     df = df.dropna(subset=[target_column]).copy()
 
-    # --------------------------------------------------
-    # 3. SEPARATE FEATURES AND TARGET
-    # --------------------------------------------------
-
+    # 3. Separate features and target
     X = df.drop(target_column, axis=1)
     y = df[target_column]
 
@@ -57,10 +49,7 @@ def train_automl(df, target_column):
             "two different classes."
         )
 
-    # --------------------------------------------------
-    # 4. IDENTIFY COLUMN TYPES
-    # --------------------------------------------------
-
+    # 4. Identify column types
     numerical_columns = X.select_dtypes(
         include=["number"]
     ).columns.tolist()
@@ -69,12 +58,7 @@ def train_automl(df, target_column):
         include=["object", "category", "bool"]
     ).columns.tolist()
 
-    # One-hot encoding a column with very high cardinality (e.g. an ID,
-    # free-text field, or timestamp string like "17:02:00") creates one
-    # dummy column per unique value. That blows up the feature matrix and
-    # makes tree ensembles extremely slow without adding useful signal, so
-    # such columns are dropped from the feature set instead of encoded.
-
+    # Drop categorical columns with excessive unique values
     CATEGORICAL_CARDINALITY_LIMIT = 50
 
     categorical_columns = [
@@ -87,19 +71,13 @@ def train_automl(df, target_column):
         if column not in categorical_columns
     ]
 
-    # --------------------------------------------------
-    # 5. NUMERICAL PIPELINE
-    # --------------------------------------------------
-
+    # 5. Numerical preprocessing
     numerical_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler())
     ])
 
-    # --------------------------------------------------
-    # 6. CATEGORICAL PIPELINE
-    # --------------------------------------------------
-
+    # 6. Categorical preprocessing
     categorical_pipeline = Pipeline([
         (
             "imputer",
@@ -114,10 +92,7 @@ def train_automl(df, target_column):
         )
     ])
 
-    # --------------------------------------------------
-    # 7. PREPROCESSOR
-    # --------------------------------------------------
-
+    # 7. Combine preprocessing
     preprocessor = ColumnTransformer([
         (
             "numerical",
@@ -131,30 +106,15 @@ def train_automl(df, target_column):
         )
     ])
 
-    # --------------------------------------------------
-    # 8. CHECK TARGET CLASS DISTRIBUTION
-    # --------------------------------------------------
-
+    # 8. Check target class distribution
     class_counts = y.value_counts()
 
-    # If every class has at least 2 samples,
-    # stratified splitting will be used.
-    #
-    # Otherwise, stratify will be disabled to
-    # prevent the previous error.
-
     if class_counts.min() >= 2:
-
         stratify_value = y
-
     else:
-
         stratify_value = None
 
-    # --------------------------------------------------
-    # 9. TRAIN-TEST SPLIT
-    # --------------------------------------------------
-
+    # 9. Split dataset
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -163,39 +123,28 @@ def train_automl(df, target_column):
         stratify=stratify_value
     )
 
-    # --------------------------------------------------
-    # 10. DEFINE MODELS
-    # --------------------------------------------------
-
+    # 10. Define ML models
     models = {
         "Logistic Regression": LogisticRegression(
             max_iter=1000
         ),
-
         "Random Forest": RandomForestClassifier(
             n_estimators=200,
             random_state=42,
             n_jobs=-1
         ),
-
         "Gradient Boosting": GradientBoostingClassifier(
             n_estimators=100,
             random_state=42
         ),
-
         "KNN": KNeighborsClassifier(
             n_neighbors=5
         )
     }
 
-    # --------------------------------------------------
-    # 11. TRAIN MODELS
-    # --------------------------------------------------
-
+    # 11. Train and evaluate models
     results = []
-
     trained_models = {}
-
     predictions = {}
 
     for name, model in models.items():
@@ -207,17 +156,10 @@ def train_automl(df, target_column):
 
         print("Training:", name)
 
-        # Train model
         pipeline.fit(X_train, y_train)
-
-        # Make predictions
         y_pred = pipeline.predict(X_test)
 
-        # Calculate metrics
-        accuracy = accuracy_score(
-            y_test,
-            y_pred
-        )
+        accuracy = accuracy_score(y_test, y_pred)
 
         precision = precision_score(
             y_test,
@@ -240,7 +182,6 @@ def train_automl(df, target_column):
             zero_division=0
         )
 
-        # Store results
         results.append({
             "Model": name,
             "Accuracy": accuracy,
@@ -249,27 +190,18 @@ def train_automl(df, target_column):
             "F1 Score": f1
         })
 
-        # Store trained pipeline
         trained_models[name] = pipeline
-
-        # Store predictions
         predictions[name] = y_pred
 
         print("Accuracy :", round(accuracy, 4))
-        print("Precision:", round(precision, 4)) # type: ignore
-        print("Recall   :", round(recall, 4)) # type: ignore
-        print("F1 Score :", round(f1, 4)) # type: ignore
+        print("Precision:", round(precision, 4))
+        print("Recall   :", round(recall, 4))
+        print("F1 Score :", round(f1, 4))
 
-    # --------------------------------------------------
-    # 12. RESULTS DATAFRAME
-    # --------------------------------------------------
-
+    # 12. Create results dataframe
     results_df = pd.DataFrame(results)
 
-    # --------------------------------------------------
-    # 13. SELECT BEST MODEL
-    # --------------------------------------------------
-
+    # 13. Select best model using F1 Score
     evaluation_metric = "F1 Score"
 
     best_model_row = results_df.loc[
@@ -277,58 +209,31 @@ def train_automl(df, target_column):
     ]
 
     best_model_name = best_model_row["Model"]
-
     best_model = trained_models[best_model_name]
-
     best_predictions = predictions[best_model_name]
 
-    # --------------------------------------------------
-    # 14. CONFUSION MATRIX
-    # --------------------------------------------------
+    # 14. Generate confusion matrix
+    cm = confusion_matrix(y_test, best_predictions)
 
-    cm = confusion_matrix(
-        y_test,
-        best_predictions
-    )
-
-    # --------------------------------------------------
-    # 15. MISSING VALUES
-    # --------------------------------------------------
-
+    # 15. Calculate missing values
     missing_values = df.isnull().sum()
 
-    # --------------------------------------------------
-    # 16. RETURN RESULTS TO STREAMLIT
-    # --------------------------------------------------
-
+    # 16. Return results to Streamlit
     return {
         "results_df": results_df,
-
         "trained_models": trained_models,
-
         "predictions": predictions,
-
         "best_model_name": best_model_name,
-
         "best_model": best_model,
-
         "best_predictions": best_predictions,
-
         "X_test": X_test,
-
         "y_test": y_test,
-
         "confusion_matrix": cm,
-
         "target_distribution": y.value_counts(),
-
         "missing_values": missing_values,
-
         "numerical_columns": numerical_columns,
-
         "categorical_columns": categorical_columns,
-
-        "dropped_high_cardinality_columns": dropped_high_cardinality_columns,
-
+        "dropped_high_cardinality_columns":
+            dropped_high_cardinality_columns,
         "evaluation_metric": evaluation_metric
     }
